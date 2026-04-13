@@ -37,8 +37,8 @@ export default function Stage1({ onComplete }: Stage1Props) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex flex-col items-center justify-center p-4 text-white">
-      <div className="w-full max-w-2xl space-y-5">
+    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 overflow-x-hidden overflow-y-auto flex flex-col text-white">
+      <div className="w-full max-w-2xl space-y-5 mx-auto px-4 pt-6 pb-safe">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -16 }}

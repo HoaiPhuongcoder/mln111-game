@@ -118,7 +118,7 @@ export default function StoryBridge({ data, playerName, onComplete }: StoryBridg
 
   return (
     <div
-      className={`min-h-screen bg-gradient-to-br ${t.bg} flex flex-col items-center justify-center p-4 text-white`}
+      className={`min-h-dvh bg-gradient-to-br ${t.bg} overflow-x-hidden overflow-y-auto flex flex-col text-white`}
     >
       {/* Background particles */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -133,7 +133,7 @@ export default function StoryBridge({ data, playerName, onComplete }: StoryBridg
         ))}
       </div>
 
-      <div className="relative z-10 w-full max-w-xl flex flex-col gap-6">
+      <div className="relative z-10 w-full max-w-xl flex flex-col gap-6 mx-auto px-4 pt-6 pb-safe">
 
         {/* Scene badge */}
         <motion.div

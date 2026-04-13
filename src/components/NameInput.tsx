@@ -15,7 +15,7 @@ export default function NameInput({ onConfirm }: NameInputProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col items-center justify-center p-6 text-white">
+    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 overflow-x-hidden overflow-y-auto flex flex-col items-center justify-center px-6 pt-6 pb-safe text-white">
       {/* Subtle particle bg */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         {Array.from({ length: 20 }, (_, i) => (

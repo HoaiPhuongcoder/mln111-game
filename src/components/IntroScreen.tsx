@@ -58,7 +58,7 @@ export default function IntroScreen({ onStart, entries, online, loading }: Intro
   const [tab, setTab] = useState<'home' | 'leaderboard'>('home');
 
   return (
-    <div className="min-h-screen bg-[#080c14] flex flex-col items-center justify-center p-5 text-white overflow-hidden">
+    <div className="min-h-dvh bg-[#080c14] overflow-x-hidden overflow-y-auto flex flex-col text-white">
 
       {/* Background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -84,7 +84,7 @@ export default function IntroScreen({ onStart, entries, online, loading }: Intro
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-2xl flex flex-col gap-5">
+      <div className="relative z-10 w-full max-w-2xl flex flex-col gap-5 mx-auto px-4 pt-6 pb-safe">
 
         {/* Hero */}
         <motion.div

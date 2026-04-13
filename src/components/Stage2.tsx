@@ -83,12 +83,12 @@ export default function Stage2({ onComplete }: Stage2Props) {
   if (finished) {
     const pct = Math.round((score / (total * 10)) * 100);
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 flex flex-col items-center justify-center p-4 text-white">
+      <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 overflow-x-hidden overflow-y-auto flex flex-col text-white">
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="w-full max-w-lg space-y-5"
+          className="w-full max-w-lg space-y-5 mx-auto px-4 pt-6 pb-safe"
         >
           <div className="text-center space-y-2">
             <motion.div
@@ -156,8 +156,8 @@ export default function Stage2({ onComplete }: Stage2Props) {
 
   /* ── GAME SCREEN ───────────────────────────────────────────────────── */
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 flex flex-col items-center justify-center p-4 text-white">
-      <div className="w-full max-w-lg space-y-4">
+    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 overflow-x-hidden overflow-y-auto flex flex-col text-white">
+      <div className="w-full max-w-lg space-y-4 mx-auto px-4 pt-6 pb-safe">
 
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} className="text-center space-y-1">

@@ -24,37 +24,46 @@ export function useLeaderboard() {
       return;
     }
 
+    // Chỉ orderBy 1 trường → không cần composite index
+    // Sort timeMs (tiebreaker) phía client
     const q = query(
       collection(db, 'leaderboard'),
       orderBy('score', 'desc'),
-      orderBy('timeMs', 'asc'),
       limit(MAX_ENTRIES),
     );
 
-    const unsub = onSnapshot(
+    // Dùng biến để có thể gọi unsub() bên trong error handler
+    // → ngăn SDK tự retry liên tục khi bị permission denied
+    let unsub: (() => void) | undefined;
+
+    unsub = onSnapshot(
       q,
       (snap) => {
-        const list: LeaderboardEntry[] = snap.docs.map((d) => {
-          const data = d.data();
-          return {
-            name:    data.name    as string,
-            score:   data.score   as number,
-            percent: data.percent as number,
-            timeMs:  data.timeMs  as number,
-            date:    data.date    as string,
-          };
-        });
+        const list: LeaderboardEntry[] = snap.docs
+          .map((d) => {
+            const data = d.data();
+            return {
+              name:    data.name    as string,
+              score:   data.score   as number,
+              percent: data.percent as number,
+              timeMs:  (data.timeMs as number) ?? 0,
+              date:    data.date    as string,
+            };
+          })
+          .sort((a, b) => b.score - a.score || a.timeMs - b.timeMs);
         setEntries(list);
         setOnline(true);
         setLoading(false);
       },
-      (_err) => {
+      (err) => {
+        console.error('[Leaderboard] Firestore error:', err.code, err.message);
+        unsub?.(); // dừng retry ngay lập tức
         setOnline(false);
         setLoading(false);
       },
     );
 
-    return () => unsub();
+    return () => unsub?.();
   }, []);
 
   async function addEntry(name: string, score: number, percent: number, timeMs: number) {

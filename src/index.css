@@ -1,1 +1,47 @@
 @import "tailwindcss";
+
+/* ── iOS Safari global fixes ──────────────────────────────────── */
+
+html {
+  /* Prevent font zoom on orientation change */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  /* Kill rubber-band bounce scrolling on root */
+  overscroll-behavior: none;
+  /* Prevent horizontal overflow flash */
+  overflow-x: hidden;
+}
+
+/* Remove blue flash on tap for all interactive elements */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure root fills dynamic viewport (handles Safari URL bar) */
+#root {
+  min-height: 100dvh;
+}
+
+/* ── Safe-area utility classes ─────────────────────────────────── */
+@layer utilities {
+  /* Bottom padding that respects home indicator on iPhone */
+  .pb-safe {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+  /* Extra bottom padding (for CTA buttons near the edge) */
+  .pb-safe-lg {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+  /* Top padding for notch */
+  .pt-safe {
+    padding-top: max(1.25rem, env(safe-area-inset-top));
+  }
+  /* Smooth momentum scroll inside scrollable containers on iOS */
+  .scroll-ios {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+  }
+}

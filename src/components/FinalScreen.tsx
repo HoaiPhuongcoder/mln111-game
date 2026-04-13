@@ -63,7 +63,7 @@ export default function FinalScreen({
   const myRank = entries.findIndex((e) => e.name === playerName && e.score === total) + 1;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col items-center justify-center p-4 text-white overflow-hidden">
+    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 overflow-x-hidden overflow-y-auto flex flex-col text-white">
 
       {/* Confetti — only when score ≥ 70% */}
       {percent >= 70 && (
@@ -80,7 +80,7 @@ export default function FinalScreen({
         </div>
       )}
 
-      <div className="relative z-10 w-full max-w-2xl space-y-5">
+      <div className="relative z-10 w-full max-w-2xl space-y-5 mx-auto px-4 pt-6 pb-safe">
 
         {/* Trophy + rank */}
         <motion.div

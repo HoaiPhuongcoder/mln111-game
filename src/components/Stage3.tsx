@@ -77,11 +77,11 @@ export default function Stage3({ onComplete }: Stage3Props) {
     return (
       <motion.div
         key={waterState}
-        className={`min-h-screen bg-gradient-to-br ${cfg.bgGradient} flex flex-col items-center justify-center p-4 text-white`}
+        className={`min-h-dvh bg-gradient-to-br ${cfg.bgGradient} overflow-x-hidden overflow-y-auto flex flex-col text-white`}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="w-full max-w-2xl space-y-5">
+        <div className="w-full max-w-2xl space-y-5 mx-auto px-4 pt-6 pb-safe">
           <motion.div
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -241,8 +241,8 @@ export default function Stage3({ onComplete }: Stage3Props) {
 
   /* ─── Quiz Phase ─── */
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-orange-950 to-slate-900 flex flex-col items-center justify-center p-4 text-white">
-      <div className="w-full max-w-2xl space-y-5">
+    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-orange-950 to-slate-900 overflow-x-hidden overflow-y-auto flex flex-col text-white">
+      <div className="w-full max-w-2xl space-y-5 mx-auto px-4 pt-6 pb-safe">
         <motion.div
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}

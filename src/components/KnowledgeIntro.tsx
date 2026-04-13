@@ -60,8 +60,8 @@ export default function KnowledgeIntro({ data, playerName, onComplete }: Knowled
   const isLast = step === data.steps.length - 1;
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br ${t.bg} flex flex-col items-center justify-center p-4 text-white`}>
-      <div className="w-full max-w-2xl flex flex-col gap-5">
+    <div className={`min-h-dvh bg-gradient-to-br ${t.bg} overflow-x-hidden overflow-y-auto flex flex-col text-white`}>
+      <div className="w-full max-w-2xl flex flex-col gap-5 mx-auto px-4 pt-6 pb-safe">
 
         {/* Header */}
         <motion.div
