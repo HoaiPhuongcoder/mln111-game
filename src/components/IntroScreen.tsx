@@ -7,6 +7,7 @@ interface IntroScreenProps {
   onStart: () => void;
   entries: LeaderboardEntry[];
   online: boolean;
+  loading: boolean;
 }
 
 const stages = [
@@ -53,7 +54,7 @@ const stars = Array.from({ length: 55 }, (_, i) => ({
   opacity: 0.06 + ((i * 7) % 10) * 0.04,
 }));
 
-export default function IntroScreen({ onStart, entries, online }: IntroScreenProps) {
+export default function IntroScreen({ onStart, entries, online, loading }: IntroScreenProps) {
   const [tab, setTab] = useState<'home' | 'leaderboard'>('home');
 
   return (
@@ -232,7 +233,16 @@ export default function IntroScreen({ onStart, entries, online }: IntroScreenPro
               transition={{ duration: 0.22 }}
               className="space-y-3"
             >
-              {entries.length === 0 ? (
+              {loading ? (
+                <div className="text-center py-14 space-y-3">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                    className="text-4xl inline-block"
+                  >⏳</motion.div>
+                  <p className="text-slate-500 text-sm">Đang tải dữ liệu...</p>
+                </div>
+              ) : entries.length === 0 ? (
                 <div className="text-center py-14 space-y-3">
                   <p className="text-5xl">📋</p>
                   <p className="text-slate-400 font-semibold">Bảng xếp hạng đang trống</p>

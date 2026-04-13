@@ -23,7 +23,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('intro');
   const [game, setGame] = useState<GameState>(initialState);
   const [finalTimeMs, setFinalTimeMs] = useState(0);
-  const { entries, addEntry, online } = useLeaderboard();
+  const { entries, addEntry, online, loading } = useLeaderboard();
   const quizStartRef = useRef(0);
 
   function handleNameConfirm(name: string) {
@@ -61,7 +61,7 @@ export default function App() {
 
   return (
     <>
-      {screen === 'intro'   && <IntroScreen onStart={() => setScreen('name')} entries={entries} online={online} />}
+      {screen === 'intro'   && <IntroScreen onStart={() => setScreen('name')} entries={entries} online={online} loading={loading} />}
       {screen === 'name'    && <NameInput onConfirm={handleNameConfirm} />}
       {screen === 'bridge0' && <StoryBridge data={bridge0} playerName={game.playerName} onComplete={() => setScreen('learn1')} />}
       {screen === 'learn1'  && <KnowledgeIntro data={knowledge1} playerName={game.playerName} onComplete={() => { quizStartRef.current = Date.now(); setScreen('stage1'); }} />}

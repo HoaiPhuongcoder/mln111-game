@@ -76,51 +76,51 @@ export const stage1Questions: Stage1Question[] = [
 export const stage2Items: Stage2Item[] = [
   {
     id: 1,
-    text: 'Học sinh A đang học lớp 12, chăm chỉ ôn thi',
+    text: 'Bạn Nam học đều đặn mỗi ngày 3 tiếng, điểm thi thử đạt 27/30 — bạn bè và thầy cô đều tin Nam sẽ đậu đại học Y.',
     icon: '📚',
     category: 'kha-nang',
     explanation:
-      'Đây là KHẢ NĂNG — điều kiện chưa đủ để kết luận đỗ đại học. Khả năng chứa đựng sự tất yếu, nhưng chưa thành hiện thực.',
+      'KHẢ NĂNG — Dù Nam học giỏi và có nhiều dấu hiệu tích cực, kết quả thi thực tế vẫn chưa xảy ra. Câu hỏi kiểm tra: "Nam đã đậu đại học chưa?" → Chưa! Đây là khả năng có cơ sở, nhưng vẫn cần điều kiện (kỳ thi diễn ra, sức khỏe tốt...) để trở thành hiện thực.',
   },
   {
     id: 2,
-    text: 'Bạn Minh đã nhận được giấy báo trúng tuyển Đại học Bách Khoa',
+    text: 'Hội đồng thi công bố kết quả: bạn Nam đạt 28,5 điểm và có tên trong danh sách trúng tuyển Đại học Y Dược TP.HCM.',
     icon: '🎓',
     category: 'hien-thuc',
     explanation:
-      'Đây là HIỆN THỰC — điều đã xảy ra trong thực tế, đã được xác nhận và tồn tại khách quan.',
+      'HIỆN THỰC — Kết quả đã được công bố chính thức, có thể kiểm chứng ngay lập tức (tra cứu mã số, xem danh sách). Đây chính xác là thời điểm "khả năng đậu ĐH" của câu trước đã trở thành hiện thực.',
   },
   {
     id: 3,
-    text: 'Một hạt giống đang nằm trong lòng đất ẩm',
-    icon: '🌱',
+    text: 'Một startup Việt Nam đang có sản phẩm tốt, đội ngũ giỏi, và vừa được một quỹ đầu tư lớn quan tâm tìm hiểu.',
+    icon: '🚀',
     category: 'kha-nang',
     explanation:
-      'Đây là KHẢ NĂNG — hạt giống có tiềm năng nảy mầm nhưng cần thêm điều kiện (ánh sáng, dinh dưỡng).',
+      'KHẢ NĂNG — Startup có đầy đủ cơ sở để kỳ vọng gọi vốn thành công (sản phẩm tốt + team mạnh + nhà đầu tư quan tâm). Tuy nhiên "quan tâm tìm hiểu" ≠ "đã đầu tư". Hợp đồng chưa ký, tiền chưa vào tài khoản → vẫn là khả năng.',
   },
   {
     id: 4,
-    text: 'Cây xoài trong vườn đang ra hoa kết trái',
-    icon: '🌳',
+    text: 'VinFast đã chính thức niêm yết cổ phiếu trên sàn chứng khoán Nasdaq (Mỹ) vào tháng 8 năm 2023.',
+    icon: '📈',
     category: 'hien-thuc',
     explanation:
-      'Đây là HIỆN THỰC — quá trình ra hoa là sự kiện đang diễn ra trong thực tế, có thể quan sát được.',
+      'HIỆN THỰC — Sự kiện đã xảy ra và được ghi nhận trong lịch sử, có thể tra cứu bất kỳ lúc nào (mã cổ phiếu VFS, ngày niêm yết 15/8/2023). Dù giá cổ phiếu có thể thay đổi, bản thân sự kiện niêm yết là hiện thực không thể phủ nhận.',
   },
   {
     id: 5,
-    text: 'Nước ta có thể trở thành nước công nghiệp phát triển vào năm 2045',
-    icon: '🏭',
+    text: 'Theo các nhà khoa học, nếu không giảm phát thải khí CO₂, Trái Đất có thể nóng lên thêm 1.5°C vào năm 2035.',
+    icon: '🌍',
     category: 'kha-nang',
     explanation:
-      'Đây là KHẢ NĂNG — đây là mục tiêu phấn đấu, phụ thuộc vào nhiều điều kiện kinh tế-xã hội chưa đầy đủ.',
+      'KHẢ NĂNG — Dự báo khoa học dựa trên mô hình và dữ liệu thực tế → đây là khả năng có cơ sở (không phải ước mơ hão). Tuy nhiên sự kiện chưa xảy ra và còn phụ thuộc vào điều kiện (hành động của con người). Câu hỏi kiểm tra: "Trái Đất đã nóng thêm 1.5°C chưa?" → Chưa → Khả năng.',
   },
   {
     id: 6,
-    text: 'Việt Nam đã phóng vệ tinh Vinasat-1 lên quỹ đạo năm 2008',
-    icon: '🛰️',
+    text: 'Giáo sư Ngô Bảo Châu đã được trao giải Fields Medal — giải thưởng toán học danh giá nhất thế giới — năm 2010.',
+    icon: '🏅',
     category: 'hien-thuc',
     explanation:
-      'Đây là HIỆN THỰC — sự kiện đã xảy ra trong lịch sử, là hiện thực khách quan không thể phủ nhận.',
+      'HIỆN THỰC — Sự kiện đã diễn ra trong quá khứ và được ghi nhận chính thức. Việc đây là lịch sử (không đang diễn ra "ngay lúc này") không làm nó kém "hiện thực" — hiện thực bao gồm cả những gì đã xảy ra và đang xảy ra trong thực tế khách quan.',
   },
 ];
 

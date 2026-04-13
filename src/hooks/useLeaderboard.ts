@@ -11,33 +11,18 @@ import {
 import { db, isFirebaseConfigured } from '../lib/firebase';
 import type { LeaderboardEntry } from '../types';
 
-// ── localStorage key (used as offline cache / fallback) ──────────
-const LS_KEY = 'triet-hoc-leaderboard';
 const MAX_ENTRIES = 20;
 
-function lsLoad(): LeaderboardEntry[] {
-  try {
-    const raw = localStorage.getItem(LS_KEY);
-    return raw ? (JSON.parse(raw) as LeaderboardEntry[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function lsSave(entries: LeaderboardEntry[]) {
-  try {
-    localStorage.setItem(LS_KEY, JSON.stringify(entries));
-  } catch { /* ignore */ }
-}
-
-// ── hook ─────────────────────────────────────────────────────────
 export function useLeaderboard() {
-  const [entries, setEntries] = useState<LeaderboardEntry[]>(lsLoad);
+  const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [online, setOnline] = useState(false);
+  const [loading, setLoading] = useState(isFirebaseConfigured);
 
-  // Subscribe to Firestore real-time updates (if configured)
   useEffect(() => {
-    if (!isFirebaseConfigured || !db) return;
+    if (!isFirebaseConfigured || !db) {
+      setLoading(false);
+      return;
+    }
 
     const q = query(
       collection(db, 'leaderboard'),
@@ -52,20 +37,20 @@ export function useLeaderboard() {
         const list: LeaderboardEntry[] = snap.docs.map((d) => {
           const data = d.data();
           return {
-            name: data.name as string,
-            score: data.score as number,
+            name:    data.name    as string,
+            score:   data.score   as number,
             percent: data.percent as number,
-            timeMs: data.timeMs as number,
-            date: data.date as string,
+            timeMs:  data.timeMs  as number,
+            date:    data.date    as string,
           };
         });
         setEntries(list);
-        lsSave(list); // keep local cache in sync
         setOnline(true);
+        setLoading(false);
       },
       (_err) => {
-        // Firestore read failed — fall back to localStorage silently
         setOnline(false);
+        setLoading(false);
       },
     );
 
@@ -73,39 +58,18 @@ export function useLeaderboard() {
   }, []);
 
   async function addEntry(name: string, score: number, percent: number, timeMs: number) {
-    const newEntry: LeaderboardEntry = {
+    if (!isFirebaseConfigured || !db) return;
+
+    await addDoc(collection(db, 'leaderboard'), {
       name,
       score,
       percent,
       timeMs,
       date: new Date().toLocaleDateString('vi-VN'),
-    };
-
-    if (isFirebaseConfigured && db) {
-      try {
-        await addDoc(collection(db, 'leaderboard'), {
-          ...newEntry,
-          timestamp: serverTimestamp(),
-        });
-        // onSnapshot will update `entries` automatically
-        return;
-      } catch {
-        // Fall through to localStorage
-      }
-    }
-
-    // Offline fallback
-    const updated = [...lsLoad(), newEntry]
-      .sort((a, b) => b.score - a.score || a.timeMs - b.timeMs)
-      .slice(0, MAX_ENTRIES);
-    lsSave(updated);
-    setEntries(updated);
+      timestamp: serverTimestamp(),
+    });
+    // onSnapshot listener sẽ tự cập nhật entries
   }
 
-  function clearLeaderboard() {
-    lsSave([]);
-    setEntries([]);
-  }
-
-  return { entries, addEntry, clearLeaderboard, online };
+  return { entries, addEntry, online, loading };
 }
